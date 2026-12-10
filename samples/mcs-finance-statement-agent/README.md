@@ -35,6 +35,7 @@ mcs-finance-statement-agent | Shaji Sivaraman ([@sgshaji](https://github.com/sgs
 
 Version | Date | Author | Comments
 --------|------|--------|---------
+1.1 | December 10, 2026 | [cahthuranag](https://github.com/cahthuranag) | Fix FX rate lookup after exchangerate.host started requiring an access key
 1.0 | April 30, 2026 | Shaji Sivaraman | Initial release
 
 ## Disclaimer

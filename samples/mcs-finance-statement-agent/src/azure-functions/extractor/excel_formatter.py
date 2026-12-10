@@ -647,7 +647,7 @@ def build_professional_excel(
     fx_spot_rate: float | None = None,
     fx_avg_rate: float | None = None,
     fx_rate_date: str | None = None,
-    fx_rate_source: str = "exchangerate.host",
+    fx_rate_source: str = "fx-rate endpoint (allratestoday.com or open.er-api.com)",
 ):
     """Generate a professionally formatted Excel workbook from extraction result.
 
@@ -659,7 +659,7 @@ def build_professional_excel(
         fx_spot_rate: Closing spot rate for BS items.
         fx_avg_rate: Period average rate for IS/CF items.
         fx_rate_date: Date of the FX rate.
-        fx_rate_source: Source of the rate (e.g., "exchangerate.host", "manual").
+        fx_rate_source: Source of the rate (e.g., "allratestoday.com", "manual").
     """
     fx_config = None
     if fx_target_currency and fx_spot_rate:
