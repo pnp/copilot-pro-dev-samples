@@ -252,11 +252,16 @@ def handle_extract_status(job_id: str) -> tuple[int, dict]:
 # In-memory cache: "CNY-AUD-2025-09-30" -> rate dict
 _fx_rate_cache: dict[str, dict] = {}
 
+# Keyless, same request and response shape as exchangerate.host
+_FX_API_BASE = "https://allratestoday.com/api/compat/exchangerate-host"
+
 
 def handle_fx_rate(params: dict) -> tuple[int, dict]:
     """Fetch FX rates for currency conversion.
 
-    Tries exchangerate.host first, falls back to open.er-api.com.
+    Tries the European Central Bank reference rates served by allratestoday.com
+    first (about 30 currencies, with history), falls back to open.er-api.com
+    (more currencies, latest rate only).
     Caches results in memory for the function app lifetime.
     """
     from_currency = params.get("from", "").upper()
@@ -284,9 +289,9 @@ def handle_fx_rate(params: dict) -> tuple[int, dict]:
 
     # Fetch spot rate
     spot_url = (
-        f"https://api.exchangerate.host/convert?from={from_currency}&to={to_currency}&date={rate_date}"
+        f"{_FX_API_BASE}/convert?from={from_currency}&to={to_currency}&date={rate_date}"
         if rate_date else
-        f"https://api.exchangerate.host/convert?from={from_currency}&to={to_currency}"
+        f"{_FX_API_BASE}/convert?from={from_currency}&to={to_currency}"
     )
     logger.info(f"Fetching FX spot rate: {spot_url}")
 
@@ -295,6 +300,7 @@ def handle_fx_rate(params: dict) -> tuple[int, dict]:
         spot_data = spot_resp.json()
 
     spot_rate = spot_data.get("result") or spot_data.get("info", {}).get("rate")
+    source = "European Central Bank (allratestoday.com)"
 
     if spot_rate is None:
         # Fallback: exchangerate-api.com (free tier)
@@ -303,6 +309,7 @@ def handle_fx_rate(params: dict) -> tuple[int, dict]:
             fb_resp = client.get(fallback_url)
             fb_data = fb_resp.json()
         spot_rate = fb_data.get("rates", {}).get(to_currency)
+        source = "open.er-api.com (latest rate)"
 
     if spot_rate is None:
         return 502, {"error": f"Could not fetch rate for {from_currency}/{to_currency}"}
@@ -311,7 +318,7 @@ def handle_fx_rate(params: dict) -> tuple[int, dict]:
     average_rate = spot_rate
     if period_start and rate_date:
         try:
-            ts_url = f"https://api.exchangerate.host/timeseries?start_date={period_start}&end_date={rate_date}&source={from_currency}&currencies={to_currency}"
+            ts_url = f"{_FX_API_BASE}/timeseries?start_date={period_start}&end_date={rate_date}&base={from_currency}&symbols={to_currency}"
             with httpx.Client(timeout=15) as client:
                 ts_resp = client.get(ts_url)
                 ts_data = ts_resp.json()
@@ -336,7 +343,7 @@ def handle_fx_rate(params: dict) -> tuple[int, dict]:
         "from": from_currency, "to": to_currency,
         "spot_rate": round(float(spot_rate), 6),
         "average_rate": round(float(average_rate), 6),
-        "date": rate_date, "source": "exchangerate.host",
+        "date": rate_date, "source": source,
     }
 
     _fx_rate_cache[cache_key] = result

@@ -10,7 +10,7 @@
       "Conversational AI for credit financial statement extraction. An analyst uploads a PDF report in Microsoft Teams, and a Copilot Studio agent orchestrates an Azure-hosted pipeline to extract income statements, balance sheets, cash flows, and ratios into a downloadable Excel workbook."
     ],
     "creationDateTime": "2026-04-30",
-    "updateDateTime": "2026-04-30",
+    "updateDateTime": "2026-12-10",
     "products": [
       "Microsoft Copilot Studio",
       "Microsoft 365 Copilot",
