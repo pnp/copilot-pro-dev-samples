@@ -50,7 +50,7 @@ This is how Simba was built and tested. Agent Builder connects the Planner agent
 
 ### Option 2 (advanced): Microsoft 365 Agents Toolkit
 
-Use this option to inspect or customize the app package. It provisions and installs, but in testing the Planner agent returned a `ServiceUnavailable` error when the toolkit-installed agent called it through `worker_agents`. If Simba reports that it can't reach Planner, use Option 1.
+Use this option to inspect or customize the app package. The package provisions and installs with the toolkit. If Simba reports that it can't reach Planner, first ask the **Planner Agent** directly in Microsoft 365 Copilot. If the Planner agent works but the toolkit-installed Simba doesn't, use Option 1.
 
 1. Open the `da-simba-personal-assistant` folder in Visual Studio Code.
 1. Copy `env/.env.dev.sample` to `env/.env.dev`.
@@ -81,7 +81,7 @@ The sample shows these Microsoft 365 Copilot extensibility concepts:
 
 ### Known limitations
 
-* When the agent is installed with Microsoft 365 Agents Toolkit, the Planner agent can return `ServiceUnavailable` to Simba. Create the agent in Agent Builder (Option 1) to avoid this.
+* Simba depends on the Microsoft Planner agent. If the Planner agent can't access Planner, Simba reports that the connection is unavailable and doesn't change any tasks.
 * The Planner agent can't apply Planner labels in every tenant. When it can't, Simba stores the category in the task notes and says so.
 * The Planner agent can't delete tasks. It can mark them as completed.
 * Updates to existing tasks can require you to confirm a preview from the Planner agent.
