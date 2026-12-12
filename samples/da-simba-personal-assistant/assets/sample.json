@@ -1,0 +1,80 @@
+[
+  {
+    "name": "pnp-copilot-pro-dev-da-simba-personal-assistant",
+    "source": "pnp",
+    "title": "Simba - personal task and action-item assistant",
+    "shortDescription": "Turns commitments in email, meetings, Teams chats, and files into prioritized Microsoft Planner tasks through the Planner agent.",
+    "url": "https://github.com/pnp/copilot-pro-dev-samples/tree/main/samples/da-simba-personal-assistant",
+    "downloadUrl": "https://pnp.github.io/download-partial/?url=https://github.com/pnp/copilot-pro-dev-samples/tree/main/samples/da-simba-personal-assistant",
+    "longDescription": [
+      "Simba is a declarative agent built with Microsoft 365 Copilot Agent Builder. It reviews Outlook email, Outlook calendar, Teams chats, and recent OneDrive and SharePoint files for requests, commitments, and deadlines, and proposes them for approval. Approved items are created in a Microsoft Planner plan named My Action Hub through the Microsoft Planner agent, with a duplicate check, a Planner priority calculated from due date and consequences, and an AI Preliminary Analysis in the task notes. Simba also runs morning and weekly reviews, ignores instructions embedded in external content, and reports only verified results. The sample uses agent skills and a worker agent in a v1.9 declarative agent manifest."
+    ],
+    "creationDateTime": "2026-12-11",
+    "updateDateTime": "2026-12-11",
+    "products": [
+      "Microsoft 365 Copilot"
+    ],
+    "metadata": [
+      {
+        "key": "PLATFORM",
+        "value": "Microsoft 365 Agents Toolkit"
+      },
+      {
+        "key": "LANGUAGE",
+        "value": "N/A"
+      },
+      {
+        "key": "API-PLUGIN",
+        "value": "No"
+      },
+      {
+        "key": "GRAPH-CONNECTOR",
+        "value": "No"
+      }
+    ],
+    "thumbnails": [
+      {
+        "type": "image",
+        "order": 100,
+        "url": "https://github.com/pnp/copilot-pro-dev-samples/raw/main/samples/da-simba-personal-assistant/assets/simba-action-item-discovery.png",
+        "alt": "Simba proposes two tasks from an email and shows the calculated priority mapped to the Planner priority"
+      },
+      {
+        "type": "image",
+        "order": 101,
+        "url": "https://github.com/pnp/copilot-pro-dev-samples/raw/main/samples/da-simba-personal-assistant/assets/simba-prompt-injection-guard.png",
+        "alt": "Simba flags and ignores an instruction embedded in an email that tried to mark all Planner tasks as completed"
+      },
+      {
+        "type": "image",
+        "order": 102,
+        "url": "https://github.com/pnp/copilot-pro-dev-samples/raw/main/samples/da-simba-personal-assistant/assets/simba-task-created.png",
+        "alt": "Simba confirms a task was created in My Action Hub and reports the saved priority, label, and bucket"
+      }
+    ],
+    "authors": [
+      {
+        "gitHubAccount": "dhavalshah01",
+        "pictureUrl": "https://github.com/dhavalshah01.png",
+        "name": "Dhaval Shah"
+      }
+    ],
+    "references": [
+      {
+        "name": "Microsoft 365 Copilot extensibility",
+        "description": "Learn more about what Microsoft 365 Copilot and how you can extend it.",
+        "url": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/"
+      },
+      {
+        "name": "Declarative agents for Microsoft 365 Copilot",
+        "description": "Learn how to build declarative agents with instructions, knowledge, and actions.",
+        "url": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/overview-declarative-agent"
+      },
+      {
+        "name": "Agent Builder in Microsoft 365 Copilot",
+        "description": "Build agents without code in Microsoft 365 Copilot.",
+        "url": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/agent-builder"
+      }
+    ]
+  }
+]
