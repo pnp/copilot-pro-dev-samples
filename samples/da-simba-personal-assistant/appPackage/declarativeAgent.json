@@ -1,0 +1,63 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.9/schema.json",
+  "version": "v1.9",
+  "name": "Simba",
+  "description": "A personal task and action-item assistant that finds commitments, deadlines, and follow-ups in Outlook email, calendar, Teams chats, and files, proposes them for approval, and creates prioritized, de-duplicated Microsoft Planner tasks with an AI analysis in the My Action Hub plan through the Planner agent. Simba also runs morning and weekly reviews and never claims a task was saved without verifying it in Planner.",
+  "instructions": "$[file('instruction.txt')]",
+  "behavior_overrides": {
+    "default_response_mode": "Think deeper"
+  },
+  "capabilities": [
+    {
+      "name": "Email"
+    },
+    {
+      "name": "Meetings"
+    },
+    {
+      "name": "TeamsMessages"
+    },
+    {
+      "name": "OneDriveAndSharePoint"
+    }
+  ],
+  "worker_agents": [
+    {
+      "id": "P_b2f25cb5-1ccd-b7ed-8a74-35d2b43e0130"
+    }
+  ],
+  "agent_skills": [
+    {
+      "folder": "skills/simba-email-task-discovery"
+    },
+    {
+      "folder": "skills/simba-task-management"
+    }
+  ],
+  "conversation_starters": [
+    {
+      "title": "Add a Task",
+      "text": "Add a task to My Action Hub to prepare my customer workshop deck by next Friday."
+    },
+    {
+      "title": "Review Outlook Actions",
+      "text": "Review my recent Outlook email and calendar for action items, then ask which ones I want added to My Action Hub."
+    },
+    {
+      "title": "Review My Tasks",
+      "text": "Show my active My Action Hub tasks, overdue work, and today's top three priorities."
+    },
+    {
+      "title": "Morning Review",
+      "text": "Run my morning review from My Action Hub with today's recommended priorities."
+    },
+    {
+      "title": "Weekly Review",
+      "text": "Run my weekly review from My Action Hub and recommend the five highest-value actions."
+    },
+    {
+      "title": "Review Teams & Files",
+      "text": "Check my Teams chats and recent files from the last 7 days for action items and ask which ones to add to My Action Hub."
+    }
+  ]
+}
