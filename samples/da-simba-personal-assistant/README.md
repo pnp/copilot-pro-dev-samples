@@ -48,9 +48,9 @@ This is how Simba was built and tested. Agent Builder connects the Planner agent
 1. Add the six suggested prompts from `conversation_starters` in `appPackage/declarativeAgent.json`.
 1. Select **Create** and start chatting with Simba. The first time Simba calls Planner, select **Allow** if Microsoft 365 Copilot asks to connect.
 
-### Option 2 (advanced): Microsoft 365 Agents Toolkit
+### Option 2: Microsoft 365 Agents Toolkit
 
-Use this option to inspect or customize the app package. The package provisions and installs with the toolkit. If Simba reports that it can't reach Planner, first ask the **Planner Agent** directly in Microsoft 365 Copilot. If the Planner agent works but the toolkit-installed Simba doesn't, use Option 1.
+Use this option to provision the app package as-is.
 
 1. Open the `da-simba-personal-assistant` folder in Visual Studio Code.
 1. Copy `env/.env.dev.sample` to `env/.env.dev`.
@@ -81,7 +81,7 @@ The sample shows these Microsoft 365 Copilot extensibility concepts:
 
 ### Known limitations
 
-* Simba depends on the Microsoft Planner agent. If the Planner agent can't access Planner, Simba reports that the connection is unavailable and doesn't change any tasks.
+* Simba depends on the Microsoft Planner agent. If the Planner agent can't access Planner (for example, during a Planner service incident), Simba reports that the connection is unavailable and doesn't change any tasks. To check, ask the **Planner Agent** directly in Microsoft 365 Copilot.
 * The Planner agent can't apply Planner labels in every tenant. When it can't, Simba stores the category in the task notes and says so.
 * The Planner agent can't delete tasks. It can mark them as completed.
 * Updates to existing tasks can require you to confirm a preview from the Planner agent.
