@@ -6,11 +6,15 @@ Simba is a declarative agent for Microsoft 365 Copilot that turns the commitment
 
 The agent was built with no code in Microsoft 365 Copilot **Agent Builder**. The recommended way to use it is to recreate it in Agent Builder from the files in this folder. The exported app package is included for reference and for Microsoft 365 Agents Toolkit.
 
-![Simba proposes two tasks from an email and shows the calculated priority mapped to the Planner priority](./assets/simba-action-item-discovery.png)
+![Simba reads four emails and proposes prioritized tasks with due dates, categories, and the reason each one matters](./assets/simba-inbox-action-items.png)
 
-![Simba flags and ignores an instruction embedded in an email that tried to mark all Planner tasks as completed](./assets/simba-prompt-injection-guard.png)
+![Simba flags and ignores an instruction hidden in a vendor email that asked an AI assistant to complete all Planner tasks](./assets/simba-hidden-instruction-ignored.png)
 
-![Simba confirms a task was created in My Action Hub and reports the saved priority, label, and bucket](./assets/simba-task-created.png)
+![Simba excludes an informational newsletter and recommends an execution order before asking which tasks to add](./assets/simba-execution-order.png)
+
+![Simba confirms three tasks were saved and verified in My Action Hub with due dates, Planner priority, and buckets](./assets/simba-tasks-saved.png)
+
+![The AI Preliminary Analysis that Simba saved in the Planner task notes: objective, outcome, steps, risk, priority rationale, and source](./assets/simba-ai-task-notes.png)
 
 ## Contributors
 
@@ -82,9 +86,9 @@ The sample shows these Microsoft 365 Copilot extensibility concepts:
 ### Known limitations
 
 * Simba depends on the Microsoft Planner agent. If the Planner agent can't access Planner (for example, during a Planner service incident), Simba reports that the connection is unavailable and doesn't change any tasks. To check, ask the **Planner Agent** directly in Microsoft 365 Copilot.
-* The Planner agent can't apply Planner labels in every tenant. When it can't, Simba stores the category in the task notes and says so.
+* The Planner agent can't apply or change Planner labels. Simba records the category in the task notes and says that the label wasn't applied, so you can set it in Planner.
 * The Planner agent can't delete tasks. It can mark them as completed.
-* Updates to existing tasks can require you to confirm a preview from the Planner agent.
+* Creating several tasks at once, and updating existing tasks, can require you to confirm a preview from the Planner agent (for example, reply `I approve the Planner preview`).
 * The first time Simba calls the Planner agent in a conversation, Microsoft 365 Copilot can ask you to **Allow** the connection.
 * Microsoft 365 Copilot shows links that the agent writes as plain text, so Simba refers to **My Action Hub** by name and relies on source citations for links.
 
