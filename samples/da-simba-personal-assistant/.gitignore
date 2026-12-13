@@ -1,0 +1,15 @@
+# Microsoft 365 Agents Toolkit files
+env/.env.*.user
+env/.env.local
+env/.env.dev
+.localConfigs
+appPackage/build
+appPackage/*.zip
+
+# dependencies
+node_modules/
+
+# misc
+.env
+.deployment
+.DS_Store
