@@ -1,6 +1,7 @@
 """Adaptive Card JSON builder for financial statement HITL review."""
 
 import json
+import os
 import re
 from typing import Any
 

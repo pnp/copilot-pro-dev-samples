@@ -36,6 +36,7 @@ mcs-finance-statement-agent | Shaji Sivaraman ([@sgshaji](https://github.com/sgs
 Version | Date | Author | Comments
 --------|------|--------|---------
 1.0 | April 30, 2026 | Shaji Sivaraman | Initial release
+1.1 | December 22, 2026 | [gold-tree-tech](https://github.com/gold-tree-tech) | Fix missing `os` import that crashed the review card endpoints
 
 ## Disclaimer
 
